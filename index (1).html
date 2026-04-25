@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+body {
+    margin: 0;
+        height: 100vh;
+            background: linear-gradient(135deg, #0f0f0f, #2b0f1f);
+                font-family: Arial;
+                    color: white;
+                        overflow: hidden;
+                            display: flex;
+                                justify-content: center;
+                                    align-items: center;
+                                    }
+
+                                    #ekran {
+                                        text-align: center;
+                                            z-index: 2;
+                                            }
+
+                                            h1 {
+                                                font-size: 26px;
+                                                }
+
+                                                button {
+                                                    padding: 15px 25px;
+                                                        font-size: 18px;
+                                                            border: none;
+                                                                border-radius: 30px;
+                                                                    background: crimson;
+                                                                        color: white;
+                                                                            cursor: pointer;
+                                                                                box-shadow: 0 0 15px red;
+                                                                                    margin-top: 15px;
+                                                                                    }
+
+                                                                                    #final {
+                                                                                        display: none;
+                                                                                            text-align: center;
+                                                                                                z-index: 2;
+                                                                                                }
+
+                                                                                                #final h2 {
+                                                                                                    font-size: 22px;
+                                                                                                        margin-bottom: 10px;
+                                                                                                        }
+
+                                                                                                        #tb {
+                                                                                                            font-size: 70px;
+                                                                                                                font-weight: bold;
+                                                                                                                    text-shadow: 0 0 25px red;
+                                                                                                                    }
+
+                                                                                                                    /* kalp */
+                                                                                                                    .heart {
+                                                                                                                        position: absolute;
+                                                                                                                            color: red;
+                                                                                                                                font-size: 20px;
+                                                                                                                                    animation: fly 2s linear forwards;
+                                                                                                                                    }
+
+                                                                                                                                    @keyframes fly {
+                                                                                                                                        0% {transform: translateY(0) scale(1); opacity: 1;}
+                                                                                                                                            100% {transform: translateY(-250px) scale(2); opacity: 0;}
+                                                                                                                                            }
+                                                                                                                                            </style>
+                                                                                                                                            </head>
+
+                                                                                                                                            <body>
+
+                                                                                                                                            <div id="ekran">
+                                                                                                                                                <h1>Sana bir sürprizim var ❤️</h1>
+                                                                                                                                                    <button onclick="basla()">Tıkla ❤️</button>
+                                                                                                                                                    </div>
+
+                                                                                                                                                    <div id="final">
+                                                                                                                                                        <h2>İyi ki varsın hayatım ❤️</h2>
+                                                                                                                                                            <div id="tb">T❤️B</div>
+                                                                                                                                                            </div>
+
+                                                                                                                                                            <script>
+                                                                                                                                                            let sayac = 0;
+
+                                                                                                                                                            function kalp(x, y){
+                                                                                                                                                                const h = document.createElement("div");
+                                                                                                                                                                    h.classList.add("heart");
+                                                                                                                                                                        h.innerHTML = "❤️";
+                                                                                                                                                                            h.style.left = x + "px";
+                                                                                                                                                                                h.style.top = y + "px";
+                                                                                                                                                                                    document.body.appendChild(h);
+
+                                                                                                                                                                                        setTimeout(()=>h.remove(), 2000);
+                                                                                                                                                                                        }
+
+                                                                                                                                                                                        function basla(){
+                                                                                                                                                                                            sayac++;
+
+                                                                                                                                                                                                // her tıkta kalp
+                                                                                                                                                                                                    for(let i=0;i<10;i++){
+                                                                                                                                                                                                            kalp(
+                                                                                                                                                                                                                        Math.random()*window.innerWidth,
+                                                                                                                                                                                                                                    Math.random()*window.innerHeight
+                                                                                                                                                                                                                                            );
+                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                    // 5 tık sonra final
+                                                                                                                                                                                                                                                        if(sayac >= 5){
+                                                                                                                                                                                                                                                                document.getElementById("ekran").style.display = "none";
+                                                                                                                                                                                                                                                                        document.getElementById("final").style.display = "block";
+                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                                            // ekrana tıklayınca da kalp çıksın
+                                                                                                                                                                                                                                                                            document.body.addEventListener("click", function(e){
+                                                                                                                                                                                                                                                                                kalp(e.clientX, e.clientY);
+                                                                                                                                                                                                                                                                                });
+                                                                                                                                                                                                                                                                                </script>
+
+                                                                                                                                                                                                                                                                                </body>
+                                                                                                                                                                                                                                                                                </html>
